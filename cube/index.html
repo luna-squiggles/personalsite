@@ -123,9 +123,6 @@
         .acc-cell:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
         /* The content never resizes: it is sized off the whole row, centred, and the panel just shows more of it. */
         .acc-in { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; gap: 0.5em; font-size: 4.6cqw; }
-        .acc-in { transition: filter 0.35s ease, opacity 0.35s ease; }
-        /* Closed panels are too thin for their lines, so soften them rather than show them cut off. */
-        .acc-cell[aria-expanded="false"] .acc-in { filter: blur(5px); opacity: 0.55; }
         .acc-row { display: block; width: fit-content; mix-blend-mode: normal; }
         .acc-row.cells { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 1px, transparent 1px 0.62em); box-shadow: inset -1px 0 rgba(255, 255, 255, 0.2); }
         .acc-row.off-liga { font-feature-settings: "liga" 0, "calt" 1; opacity: 0.45; }
