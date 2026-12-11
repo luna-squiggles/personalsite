@@ -269,7 +269,20 @@
         // Every fifth shuffle lands on one of these instead of noise.
         const SECRETS = [["you found the hidden one", "every line here is still", "24 cells from end to end", "keep on shuffling for me"], ["two coffees for here pls", "would you like to tip 20", "no tip noted we remember", "enjoy the coffees though"], ["help im stuck in the box", "one box for every letter", "no more no less for ever", "it is cosy in here truly"]];
         let shuffles = 0;
-        const rand = () => Array.from({ length: n }, () => SET[Math.floor(Math.random() * SET.length)]).join("");
+        const pick = k => Array.from({ length: k }, () => SET[Math.floor(Math.random() * SET.length)]).join("");
+        const rand = () => pick(n);
+        // A shuffled line: random "words" of 2 to 6 characters with single spaces between,
+        // never starting or ending on a space, so every line still fills all 24 cells.
+        const words = () => {
+            let s = "";
+            for (;;) {
+                const left = n - s.length;
+                if (left <= 7) return s + pick(left);
+                let w = 2 + Math.floor(Math.random() * 5);
+                if (left - w - 1 < 2) w = left - 3;
+                s += pick(w) + " ";
+            }
+        };
         const draw = ls => rows.forEach((r, i) => { r.textContent = ls[i]; });
         function fit() {
             const w = wrap.clientWidth;
@@ -281,7 +294,7 @@
         }
         function shuffle() {
             shuffles++;
-            const to = shuffles % 5 === 0 ? SECRETS[(shuffles / 5 - 1) % SECRETS.length] : rows.map(rand);
+            const to = shuffles % 5 === 0 ? SECRETS[(shuffles / 5 - 1) % SECRETS.length] : rows.map(words);
             if (still) { lines = to; draw(lines); return; }
             const t0 = performance.now();
             // Scramble for a moment, then settle left to right, like a display updating.
