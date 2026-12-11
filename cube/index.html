@@ -69,12 +69,12 @@
         section { position: relative; padding: clamp(80px, 9vw, 150px) var(--gutter); }
         h2 { font-size: clamp(30px, 3.6vw, 56px); font-weight: 500; line-height: 1.02; letter-spacing: -0.03em; }
         section p.note { max-width: 52ch; margin-top: 10px; }
-        .try p.note { margin-top: 0; }
+        .try p.note { margin-top: 0; max-width: 38ch; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.45; }
         .sample { margin-top: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.6vw, 22px); }
 
         .tester { width: 100%; min-height: 1.6em; padding-top: 0.2em; font-size: clamp(64px, 11vw, 168px); outline: none; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: var(--paper); }
         /* Characters: one glyph big on its cell, every glyph as a tile. */
-        .inspect { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(22px, 3vw, 40px); align-items: start; }
+        .inspect { display: grid; grid-template-columns: min(42%, calc(100svh - 300px)) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(22px, 3vw, 40px); align-items: start; }
         .stage { position: sticky; top: 24px; margin: 0; border: 1px solid var(--line); aspect-ratio: 1 / 1; display: flex; flex-direction: column; container-type: inline-size; }
         .cell { --k: 0.62; --f: 62cqw; position: relative; margin: auto; width: calc(var(--f) * var(--k)); height: var(--f); font: var(--f)/1 "Cube", var(--mono); }
         .cell.wide { --k: 1.24; --f: 38cqw; }
@@ -91,17 +91,17 @@
         .big { position: absolute; inset: 0; display: block; line-height: 1; }
         .about { display: flex; justify-content: space-between; gap: 16px; padding: 12px 14px; border-top: 1px solid var(--line); filter: url(#ink); mix-blend-mode: multiply; }
 
-        .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); filter: url(#ink-soft); mix-blend-mode: multiply; }
-        .tile { appearance: none; margin: 0; padding: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); aspect-ratio: 1 / 1.15; display: grid; place-items: center; font: 104px/1 "Cube", var(--mono); font-feature-settings: "liga" 1; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+        .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); filter: url(#ink-soft); mix-blend-mode: multiply; }
+        .tile { appearance: none; margin: 0; padding: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); aspect-ratio: 1 / 1.15; display: grid; place-items: center; font: 68px/1 "Cube", var(--mono); font-feature-settings: "liga" 1; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
         .tile.wide { grid-column: span 2; aspect-ratio: auto; }
         .tile:hover { background: rgba(50, 48, 49, 0.07); }
         .tile[aria-selected="true"] { background: var(--ink); color: var(--paper); }
         .tile:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
         @media (max-width: 760px) {
             .inspect { grid-template-columns: 1fr; }
-            .stage { position: relative; top: 0; width: min(100%, 420px); }
-            .tiles { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); }
-            .tile { font-size: 62px; }
+            .stage { position: relative; top: 0; width: min(100%, 40svh); }
+            .tiles { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); }
+            .tile { font-size: 46px; }
         }
 
         footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 28px var(--gutter); position: relative; }
@@ -127,7 +127,7 @@
         .acc-row.cells { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 1px, transparent 1px 0.62em); box-shadow: inset -1px 0 rgba(255, 255, 255, 0.2); }
         .acc-row.off-liga { font-feature-settings: "liga" 0, "calt" 1; opacity: 0.45; }
         .acc-row.off-calt { font-feature-settings: "liga" 1, "calt" 0; opacity: 0.45; }
-        .acc-say { margin-top: 18px; min-height: 4.5em; filter: url(#ink); mix-blend-mode: multiply; }
+        .acc-say { margin-top: 18px; min-height: 5.8em; filter: url(#ink); mix-blend-mode: multiply; }
         .acc-title { font-weight: 500; }
         .acc-say .note { filter: none; mix-blend-mode: normal; }
         @media (max-width: 700px) {
@@ -226,19 +226,19 @@
         <section class="details">
             <h2>The fiddly bits</h2>
             <div class="acc" id="acc">
-                <button class="acc-cell" type="button" data-title="O joins things" data-note="OO, OA, OQ and DO melt into one long shape. Everything else stays apart, because merging would lose the square.">
+                <button class="acc-cell" type="button" data-title="O joins things" data-note="OO, OA, OQ and DO turn into one long box. Just for fun.">
                     <span class="acc-in">
                         <span class="cube acc-row off-liga">OO OA OQ DO</span>
                         <span class="cube acc-row">OO OA OQ DO</span>
                     </span>
                 </button>
-                <button class="acc-cell" type="button" data-title="Apostrophes" data-note="On its own an apostrophe would get a whole square, which looks awful. So the letters next to it slim down and shuffle over to make room.">
+                <button class="acc-cell" type="button" data-title="Apostrophes" data-note="The letters either side get thinner, so there's room for it.">
                     <span class="acc-in">
                         <span class="cube acc-row off-calt cells">don't we're</span>
                         <span class="cube acc-row cells">don't we're</span>
                     </span>
                 </button>
-                <button class="acc-cell" type="button" data-title="Full stops and commas" data-note="They share a square with the space after them. Otherwise every sentence ends in a big hole.">
+                <button class="acc-cell" type="button" data-title="Full stops" data-note="A full stop and the space after it fit in one square.">
                     <span class="acc-in">
                         <span class="cube acc-row off-liga cells">wait. ok, sure!</span>
                         <span class="cube acc-row cells">wait. ok, sure!</span>
@@ -249,7 +249,7 @@
         </section>
 
 
-        <footer class="dark">
+        <footer>
             <span>Cube, by Luna Mustfa, 2026</span>
             <a href="Cube.zip" download>Download</a>
         </footer>
@@ -261,7 +261,12 @@
         const wrap = document.getElementById("rows-wrap"), box = document.getElementById("rows");
         const rows = [...box.querySelectorAll(".row")], endN = document.getElementById("end-n");
         const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        let n = 100, lines = [];
+        let n = 24, lines = [];
+        // What the screen says before anyone shuffles: four real lines, 24 characters each.
+        const START = ["tip 10 15 or 20 per cent", "enter pin then press yes", "still processing one sec", "your receipt is printing"];
+        // Every fifth shuffle lands on one of these instead of noise.
+        const SECRETS = [["you found the hidden one", "every line here is still", "24 cells from end to end", "keep on shuffling for me"], ["two coffees for here pls", "would you like to tip 20", "no tip noted we remember", "enjoy the coffees though"], ["help im stuck in the box", "one box for every letter", "no more no less for ever", "it is cosy in here truly"]];
+        let shuffles = 0;
         const rand = () => Array.from({ length: n }, () => SET[Math.floor(Math.random() * SET.length)]).join("");
         const draw = ls => rows.forEach((r, i) => { r.textContent = ls[i]; });
         function fit() {
@@ -270,10 +275,11 @@
             box.style.fontSize = (w / (n * 0.62)) + "px";
             box.style.setProperty("--end", (n * 0.62) + "em");
             endN.textContent = n;
-            if (!lines.length || lines[0].length !== n) { lines = rows.map(rand); draw(lines); }
+            if (!lines.length) { lines = START; draw(lines); }
         }
         function shuffle() {
-            const to = rows.map(rand);
+            shuffles++;
+            const to = shuffles % 5 === 0 ? SECRETS[(shuffles / 5 - 1) % SECRETS.length] : rows.map(rand);
             if (still) { lines = to; draw(lines); return; }
             const t0 = performance.now();
             // Scramble for a moment, then settle left to right, like a display updating.
