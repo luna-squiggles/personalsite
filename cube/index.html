@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cube, a font made of squares</title>
+    <meta name="description" content="Cube is a monospaced display font made of squares, by Luna Mustfa. Free to download.">
+    <meta name="author" content="Luna Mustfa">
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:title" content="Cube, a font made of squares">
+    <meta property="og:description" content="A monospaced display font made of squares, by Luna Mustfa.">
+    <meta property="og:url" content="https://lunamustfa.com/cube/">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://lunamustfa.com/cube/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%228%22 y=%2216%22 width=%2284%22 height=%2268%22 rx=%2214%22 fill=%22%23323031%22/><rect x=%2224%22 y=%2232%22 width=%2252%22 height=%2236%22 rx=%225%22 fill=%22white%22/><rect x=%2240%22 y=%2241%22 width=%2220%22 height=%2218%22 rx=%223%22 fill=%22%23323031%22/></svg>">
+    <link rel="preload" href="fonts/Cube-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+        /* The look is the Plaintext one: white newsprint, ink, Geist Mono. Display type is Cube itself. */
+        @font-face { font-family: "Cube"; src: url("fonts/Cube-Regular.woff2") format("woff2"); font-display: block; }
+        @font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+        :root {
+            --ink: #323031;
+            --paper: #fff;
+            --soft: rgba(50, 48, 49, 0.56);
+            --line: rgba(50, 48, 49, 0.18);
+            --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+            --pad: clamp(16px, 3vw, 40px);
+            --measure: min(1480px, 100vw);
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+        body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 450 15px/1.5 var(--mono); -webkit-font-smoothing: antialiased; }
+
+        /* Newsprint: halftone and grain over the whole sheet. */
+        body::after {
+            content: ""; position: fixed; inset: 0; z-index: 5; pointer-events: none;
+            background: url("texture/halftone.svg") 0 0 / 240px 240px, url("texture/grain.svg") 0 0 / 240px 240px;
+            mix-blend-mode: multiply; opacity: 0.18;
+        }
+        ::selection { color: var(--paper); background: var(--ink); }
+
+        a { color: inherit; text-decoration: none; padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 260ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+        a:hover { background-size: 100% 2px; }
+        :where(a, [contenteditable]):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+        h1, h2, p { margin: 0; font-weight: 400; }
+
+        /* Cube text is pressed into the paper. */
+        .cube { font-family: "Cube", var(--mono); font-feature-settings: "liga" 1, "calt" 1; line-height: 0.8; white-space: pre; filter: url(#ink); }
+        /* Size a line so its --n cells fit the column. */
+        .fit { font-size: min(var(--max, 96px), calc((var(--measure) - 2 * var(--pad)) / (var(--n) * 0.62))); }
+        .grid { width: fit-content; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 0.62em); box-shadow: inset -1px 0 var(--line); }
+
+        /* Small screens: the ink press roughens small type more than it prints it. */
+        @media (max-width: 640px) { .cube:not(h1) { filter: none; } }
+
+        main { max-width: 1480px; margin: 0 auto; }
+        .top { display: flex; justify-content: space-between; gap: 16px; padding: 22px var(--pad) 0; font-size: 15px; }
+
+        .sheet { min-height: calc(100svh - 50px); padding: 0 var(--pad) var(--pad); display: flex; flex-direction: column; justify-content: center; gap: clamp(28px, 4vw, 56px); }
+        h1 { --n: 4; --max: 420px; margin-left: -0.035em; }
+        .lede { max-width: 38ch; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.45; }
+        .links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; }
+
+        section { padding: clamp(72px, 9vw, 150px) var(--pad) 0; }
+        h2 { font-size: 15px; font-weight: 500; }
+        section p.note { max-width: 52ch; margin-top: 6px; }
+        .sample { margin-top: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.6vw, 22px); }
+
+        .tester { --n: 24; --max: 86px; min-width: 6em; min-height: 0.8em; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: var(--ink); }
+        .chars .cube { --max: 92px; }
+
+        footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: clamp(96px, 12vw, 190px) var(--pad) 28px; }
+    </style>
+</head>
+<body>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <filter id="ink" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+            <feGaussianBlur in="rough" stdDeviation="0.45" result="soft"/>
+            <feComponentTransfer in="soft" result="bled"><feFuncA type="linear" slope="1.6" intercept="-0.06"/></feComponentTransfer>
+            <feGaussianBlur in="rough" stdDeviation="1.4" result="wide"/>
+            <feComponentTransfer in="wide" result="halo"><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
+            <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="tooth"/>
+            <feColorMatrix in="tooth" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 7 -5.2" result="holes"/>
+            <feComposite in="bled" in2="holes" operator="out" result="starved"/>
+            <feMerge><feMergeNode in="halo"/><feMergeNode in="starved"/></feMerge>
+        </filter>
+    </svg>
+
+    <main>
+        <nav class="top">
+            <a href="/">Luna Mustfa</a>
+            <a href="Cube.zip" download>Download</a>
+        </nav>
+
+        <div class="sheet">
+            <h1 class="cube fit">Cube</h1>
+            <p class="lede">A monospaced display font made of squares. Every letter sits in the same cell, so lines with the same number of characters are always the same length.</p>
+            <p class="links">
+                <a href="Cube.zip" download>Download Cube (OTF, TTF, WOFF2)</a>
+            </p>
+        </div>
+
+        <section>
+            <h2>Try it</h2>
+            <p class="note">Type anything. The lines show the cells.</p>
+            <div class="sample">
+                <div class="cube fit grid tester" contenteditable="true" spellcheck="false" autocapitalize="off" aria-label="Type to try Cube">type here</div>
+            </div>
+        </section>
+
+        <section class="chars">
+            <h2>Characters</h2>
+            <p class="note">Capitals and lowercase are the same shapes.</p>
+            <div class="sample">
+                <div class="cube fit" style="--n: 13">abcdefghijklm</div>
+                <div class="cube fit" style="--n: 13">nopqrstuvwxyz</div>
+                <div class="cube fit" style="--n: 13">0123456789</div>
+                <div class="cube fit" style="--n: 13">!?.,:;'"()-/@</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>The grid</h2>
+            <p class="note">Four lines of twenty-four characters, twenty-four cells each.</p>
+            <div class="sample">
+                <div class="cube fit grid" style="--n: 24; --max: 86px">tip 10 15 or 20 percent?</div>
+                <div class="cube fit grid" style="--n: 24; --max: 86px">enter pin then press ok.</div>
+                <div class="cube fit grid" style="--n: 24; --max: 86px">processing one moment...</div>
+                <div class="cube fit grid" style="--n: 24; --max: 86px">print receipt yes or no?</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>O joins things</h2>
+            <p class="note">A capital O joins the letter after it when both keep their square. OD, QO and QA stay apart.</p>
+            <div class="sample">
+                <div class="cube fit" style="--n: 14; --max: 120px">OO  OA  OQ  DO</div>
+                <div class="cube fit" style="--n: 14; --max: 120px">OD  QO  QA</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Apostrophes</h2>
+            <p class="note">The letters either side of an apostrophe narrow to make room, and the word stays on the grid.</p>
+            <div class="sample">
+                <div class="cube fit grid" style="--n: 16; --max: 110px">don't we're it's</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Punctuation</h2>
+            <p class="note">A full stop, comma, colon, semicolon or exclamation mark shares one cell with the space after it.</p>
+            <div class="sample">
+                <div class="cube fit grid" style="--n: 17; --max: 104px">wait. ok, sure: yes!</div>
+            </div>
+        </section>
+
+        <footer>
+            <span>Cube, by Luna Mustfa, 2026</span>
+            <a href="Cube.zip" download>Download</a>
+        </footer>
+    </main>
+</body>
+</html>
