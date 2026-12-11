@@ -89,7 +89,7 @@
         .big { position: absolute; inset: 0; display: block; line-height: 1; }
         .about { display: flex; justify-content: space-between; gap: 16px; padding: 12px 14px; border-top: 1px solid var(--line); filter: url(#ink); mix-blend-mode: multiply; }
 
-        .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); mix-blend-mode: multiply; }
+        .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); filter: url(#ink-soft); mix-blend-mode: multiply; }
         .tile { appearance: none; margin: 0; padding: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); aspect-ratio: 1 / 1.15; display: grid; place-items: center; font: 72px/1 "Cube", var(--mono); font-feature-settings: "liga" 1; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
         .tile.wide { grid-column: span 2; aspect-ratio: auto; }
         .tile:hover { background: rgba(50, 48, 49, 0.07); }
@@ -103,6 +103,36 @@
         }
 
         footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: clamp(96px, 12vw, 190px) var(--pad) 28px; }
+
+        /* The grid: four random lines that always end on the same rule. */
+        .rows-wrap { margin-top: clamp(22px, 3vw, 40px); }
+        .rows { position: relative; width: fit-content; display: flex; flex-direction: column; gap: 0.35em; padding: 0.5em 0; }
+        .row { min-height: 0.8em; background: repeating-linear-gradient(90deg, rgba(50, 48, 49, 0.1) 0 1px, transparent 1px 0.62em); }
+        .rows.normal .row { font-family: Georgia, "Times New Roman", serif; font-feature-settings: normal; background: none; filter: none; line-height: 0.8; }
+        .end { position: absolute; top: 0; bottom: 0; left: var(--end, 100%); width: 0; border-left: 1.5px solid var(--ink); }
+        .end span { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); padding-bottom: 6px; font: 400 13px/1 var(--mono); filter: url(#ink); mix-blend-mode: multiply; }
+        .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .btn { padding: 7px 14px; border: 1px solid var(--ink); border-radius: 2px; background: var(--paper); color: var(--ink); font: 400 14px/1.3 var(--mono); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+        .btn:hover, .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+        .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+        /* The fiddly bits: a row of panels. Point at one and it opens; the others give up what it takes. */
+        .acc { container-type: inline-size; display: flex; gap: 8px; height: clamp(300px, 30vw, 440px); margin-top: clamp(22px, 3vw, 40px); }
+        .acc-cell { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--ink); color: var(--paper); cursor: pointer; }
+        .acc-cell:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+        /* The content never resizes: it is sized off the whole row, centred, and the panel just shows more of it. */
+        .acc-in { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; gap: 0.5em; font-size: 4.6cqw; }
+        .acc-row { display: block; width: fit-content; mix-blend-mode: normal; }
+        .acc-row.cells { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.2) 0 1px, transparent 1px 0.62em); box-shadow: inset -1px 0 rgba(255, 255, 255, 0.2); }
+        .acc-row.off-liga { font-feature-settings: "liga" 0, "calt" 1; opacity: 0.45; }
+        .acc-row.off-calt { font-feature-settings: "liga" 1, "calt" 0; opacity: 0.45; }
+        .acc-say { margin-top: 18px; min-height: 4.5em; filter: url(#ink); mix-blend-mode: multiply; }
+        .acc-title { font-weight: 500; }
+        .acc-say .note { filter: none; mix-blend-mode: normal; }
+        @media (max-width: 700px) {
+            .acc { flex-direction: column; height: 560px; }
+            .acc-in { font-size: 8.4cqw; }
+        }
     </style>
 </head>
 <body>
@@ -118,6 +148,15 @@
             <feColorMatrix in="tooth" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 7 -5.2" result="holes"/>
             <feComposite in="bled" in2="holes" operator="out" result="starved"/>
             <feMerge><feMergeNode in="halo"/><feMergeNode in="starved"/></feMerge>
+        </filter>
+        <filter id="ink-soft" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.9" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+            <feGaussianBlur in="rough" stdDeviation="0.22" result="soft"/>
+            <feComponentTransfer in="soft" result="bled"><feFuncA type="linear" slope="1.9" intercept="-0.12"/></feComponentTransfer>
+            <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="tooth"/>
+            <feColorMatrix in="tooth" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 7 -5.6" result="holes"/>
+            <feComposite in="bled" in2="holes" operator="out"/>
         </filter>
     </svg>
 
@@ -145,7 +184,7 @@
 
         <section class="chars">
             <h2>Characters</h2>
-            <p class="note">Hover over one, or just type a letter. Upper and lower case are the same.</p>
+            <p class="note">Hover over one, or just type a letter.</p>
             <div class="inspect">
                 <figure class="stage" aria-live="polite">
                     <div class="cell" id="cell">
@@ -160,41 +199,46 @@
             </div>
         </section>
 
-        <section>
+        <section class="lines">
             <h2>The grid</h2>
-            <p class="note">Same number of characters, same length. Every time.</p>
-            <div class="sample">
-                <div class="cube fit grid" style="--n: 24; --max: 86px">tip 10 15 or 20 percent?</div>
-                <div class="cube fit grid" style="--n: 24; --max: 86px">enter pin then press ok.</div>
-                <div class="cube fit grid" style="--n: 24; --max: 86px">processing one moment...</div>
-                <div class="cube fit grid" style="--n: 24; --max: 86px">print receipt yes or no?</div>
+            <p class="note">Four lines of random characters. Shuffle them as much as you like, they always finish in the same place.</p>
+            <div class="rows-wrap" id="rows-wrap">
+                <div class="rows" id="rows">
+                    <div class="cube row"></div><div class="cube row"></div><div class="cube row"></div><div class="cube row"></div>
+                    <span class="end" id="end"><span id="end-n">100</span></span>
+                </div>
             </div>
+            <p class="controls">
+                <button class="btn" id="shuffle" type="button">Shuffle</button>
+                <button class="btn" id="compare" type="button" aria-pressed="false">Try a normal font</button>
+            </p>
         </section>
 
-        <section>
-            <h2>O joins things</h2>
-            <p class="note">OO, OA, OQ and DO melt into one long shape. Everything else stays apart, because merging would lose the square.</p>
-            <div class="sample">
-                <div class="cube fit" style="--n: 14; --max: 120px">OO  OA  OQ  DO</div>
-                <div class="cube fit" style="--n: 14; --max: 120px">OD  QO  QA</div>
+        <section class="details">
+            <h2>The fiddly bits</h2>
+            <div class="acc" id="acc">
+                <button class="acc-cell" type="button" data-title="O joins things" data-note="OO, OA, OQ and DO melt into one long shape. Everything else stays apart, because merging would lose the square.">
+                    <span class="acc-in">
+                        <span class="cube acc-row off-liga">OO OA OQ DO</span>
+                        <span class="cube acc-row">OO OA OQ DO</span>
+                    </span>
+                </button>
+                <button class="acc-cell" type="button" data-title="Apostrophes" data-note="On its own an apostrophe would get a whole square, which looks awful. So the letters next to it slim down and shuffle over to make room.">
+                    <span class="acc-in">
+                        <span class="cube acc-row off-calt cells">don't we're</span>
+                        <span class="cube acc-row cells">don't we're</span>
+                    </span>
+                </button>
+                <button class="acc-cell" type="button" data-title="Full stops and commas" data-note="They share a square with the space after them. Otherwise every sentence ends in a big hole.">
+                    <span class="acc-in">
+                        <span class="cube acc-row off-liga cells">wait. ok, sure!</span>
+                        <span class="cube acc-row cells">wait. ok, sure!</span>
+                    </span>
+                </button>
             </div>
+            <div class="acc-say" aria-live="polite"><p class="acc-title" id="acc-title"></p><p class="note" id="acc-note"></p></div>
         </section>
 
-        <section>
-            <h2>Apostrophes</h2>
-            <p class="note">An apostrophe on its own would get a whole square, which looks awful. So the letters next to it slim down and shuffle over to make room.</p>
-            <div class="sample">
-                <div class="cube fit grid" style="--n: 16; --max: 110px">don't we're it's</div>
-            </div>
-        </section>
-
-        <section>
-            <h2>Punctuation</h2>
-            <p class="note">Full stops, commas and colons share a square with the space after them. Otherwise every sentence ends in a big hole.</p>
-            <div class="sample">
-                <div class="cube fit grid" style="--n: 17; --max: 104px">wait. ok, sure: yes!</div>
-            </div>
-        </section>
 
         <footer>
             <span>Cube, by Luna Mustfa, 2026</span>
@@ -202,6 +246,93 @@
         </footer>
     </main>
     <script>
+    // The grid: four lines of random characters, all the same number of cells.
+    (() => {
+        const SET = "abcdefghijklmnopqrstuvwxyz0123456789!?.,:;-/@()";
+        const wrap = document.getElementById("rows-wrap"), box = document.getElementById("rows");
+        const rows = [...box.querySelectorAll(".row")], endN = document.getElementById("end-n");
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let n = 100, lines = [];
+        const rand = () => Array.from({ length: n }, () => SET[Math.floor(Math.random() * SET.length)]).join("");
+        const draw = ls => rows.forEach((r, i) => { r.textContent = ls[i]; });
+        function fit() {
+            const w = wrap.clientWidth;
+            // As many as 100, but never smaller than 14px type.
+            n = Math.max(12, Math.min(100, Math.floor(w / (14 * 0.62))));
+            box.style.fontSize = (w / (n * 0.62)) + "px";
+            box.style.setProperty("--end", (n * 0.62) + "em");
+            endN.textContent = n;
+            if (!lines.length || lines[0].length !== n) { lines = rows.map(rand); draw(lines); }
+        }
+        function shuffle() {
+            const to = rows.map(rand);
+            if (still) { lines = to; draw(lines); return; }
+            const t0 = performance.now();
+            // Scramble for a moment, then settle left to right, like a display updating.
+            const tick = now => {
+                const p = Math.min(1, (now - t0) / 650), fixed = Math.floor(p * n);
+                draw(to.map(l => l.slice(0, fixed) + rand().slice(fixed)));
+                if (p < 1) requestAnimationFrame(tick); else { lines = to; draw(lines); }
+            };
+            requestAnimationFrame(tick);
+        }
+        document.getElementById("shuffle").addEventListener("click", shuffle);
+        const cmp = document.getElementById("compare");
+        cmp.addEventListener("click", () => {
+            const on = cmp.getAttribute("aria-pressed") !== "true";
+            cmp.setAttribute("aria-pressed", on);
+            cmp.textContent = on ? "Back to Cube" : "Try a normal font";
+            box.classList.toggle("normal", on);
+        });
+        new ResizeObserver(fit).observe(wrap);
+    })();
+
+    // The fiddly bits: one spring per panel; the one you point at opens and the swell carries a little into its neighbours.
+    (() => {
+        const acc = document.getElementById("acc"), cells = [...acc.children];
+        const title = document.getElementById("acc-title"), note = document.getElementById("acc-note");
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const K = 2.6, REACH = 0.665, k = 0.096, d = 0.64;
+        const fall = dist => Math.exp(-((dist / REACH) ** 2));
+        const cur = cells.map(() => 0), vel = cells.map(() => 0);
+        let want = cells.map(() => 0), at = -1, raf = 0, prev = 0;
+        const paint = () => cells.forEach((c, i) => { c.style.flexGrow = 1 + K * cur[i] / 100; });
+        const tick = t => {
+            const dt = prev ? Math.min(2.5, Math.max(0, (t - prev) / 16.67)) : 1;
+            prev = t;
+            let moving = false;
+            cells.forEach((_, i) => {
+                vel[i] += (want[i] - cur[i]) * k * dt;
+                vel[i] *= Math.pow(d, dt);
+                cur[i] += vel[i] * dt;
+                if (Math.abs(want[i] - cur[i]) < 0.02 && Math.abs(vel[i]) < 0.02) { cur[i] = want[i]; vel[i] = 0; } else moving = true;
+            });
+            paint();
+            raf = moving ? requestAnimationFrame(tick) : 0;
+            if (!moving) prev = 0;
+        };
+        function open(i) {
+            if (i === at) return;
+            at = i;
+            want = cells.map((_, j) => fall(Math.abs(j - i)) * 100);
+            cells.forEach((c, j) => c.setAttribute("aria-expanded", j === i));
+            title.textContent = cells[i].dataset.title;
+            note.textContent = cells[i].dataset.note;
+            if (still) { want.forEach((w, j) => { cur[j] = w; }); paint(); return; }
+            if (!raf) raf = requestAnimationFrame(tick);
+        }
+        cells.forEach((c, i) => {
+            c.addEventListener("pointerenter", () => open(i));
+            c.addEventListener("focus", () => open(i));
+            c.addEventListener("click", () => open(i));
+            c.addEventListener("keydown", e => {
+                const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+                if (step) { e.preventDefault(); cells[(i + step + cells.length) % cells.length].focus(); }
+            });
+        });
+        open(0);
+    })();
+
     // Characters: hover or focus a tile to see it big; click, arrows or typing a key picks one.
     (() => {
         const NAMES = { "!": "exclamation mark", "?": "question mark", ".": "full stop", ",": "comma", ":": "colon", ";": "semicolon",
