@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cube, a font made of squares</title>
-    <meta name="description" content="Cube is a monospaced display font made of squares, by Luna Mustfa. Free to download.">
+    <meta name="description" content="Cube is a font made of squares, by Luna Mustfa. Free to download.">
     <meta name="author" content="Luna Mustfa">
     <meta name="theme-color" content="#ffffff">
     <meta property="og:title" content="Cube, a font made of squares">
-    <meta property="og:description" content="A monospaced display font made of squares, by Luna Mustfa.">
+    <meta property="og:description" content="A font made of squares, by Luna Mustfa.">
     <meta property="og:url" content="https://lunamustfa.com/cube/">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://lunamustfa.com/cube/">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%228%22 y=%2216%22 width=%2284%22 height=%2268%22 rx=%2214%22 fill=%22%23323031%22/><rect x=%2224%22 y=%2232%22 width=%2252%22 height=%2236%22 rx=%225%22 fill=%22white%22/><rect x=%2240%22 y=%2241%22 width=%2220%22 height=%2218%22 rx=%223%22 fill=%22%23323031%22/></svg>">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/Cube-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +71,36 @@
         .sample { margin-top: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.6vw, 22px); }
 
         .tester { --n: 24; --max: 86px; min-width: 6em; min-height: 0.8em; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: var(--ink); }
-        .chars .cube { --max: 92px; }
+        /* Characters: one glyph big on its cell, every glyph as a tile. */
+        .inspect { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(22px, 3vw, 40px); align-items: start; }
+        .stage { position: sticky; top: 24px; margin: 0; border: 1px solid var(--line); aspect-ratio: 1 / 1; display: flex; flex-direction: column; container-type: inline-size; }
+        .cell { --k: 0.62; --f: 62cqw; position: relative; margin: auto; width: calc(var(--f) * var(--k)); height: var(--f); font: var(--f)/1 "Cube", var(--mono); }
+        .cell.wide { --k: 1.24; --f: 38cqw; }
+        .rule { position: absolute; background: var(--line); }
+        .rule-x, .rule-base { left: -0.12em; right: -0.12em; height: 1px; }
+        .rule-x { top: 0.25em; }
+        .rule-base { top: 0.75em; }
+        .rule-margin { top: 0.1em; bottom: 0.1em; width: 1px; }
+        .rule-l { left: 0; }
+        .rule-r { right: 0; }
+        .dim { position: absolute; font: 400 12px/1 var(--mono); filter: url(#ink); mix-blend-mode: multiply; }
+        .dim-w { left: 0; right: 0; top: calc(var(--f) * 0.75 + 14px); text-align: center; }
+        .dim-h { top: calc(var(--f) * 0.25); bottom: calc(var(--f) * 0.25); left: calc(var(--f) * (var(--k) + 0.12) + 10px); display: flex; align-items: center; }
+        .big { position: absolute; inset: 0; display: block; line-height: 1; }
+        .about { display: flex; justify-content: space-between; gap: 16px; padding: 12px 14px; border-top: 1px solid var(--line); filter: url(#ink); mix-blend-mode: multiply; }
+
+        .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); mix-blend-mode: multiply; }
+        .tile { appearance: none; margin: 0; padding: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); aspect-ratio: 1 / 1.15; display: grid; place-items: center; font: 72px/1 "Cube", var(--mono); font-feature-settings: "liga" 1; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+        .tile.wide { grid-column: span 2; aspect-ratio: auto; }
+        .tile:hover { background: rgba(50, 48, 49, 0.07); }
+        .tile[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+        .tile:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+        @media (max-width: 760px) {
+            .inspect { grid-template-columns: 1fr; }
+            .stage { position: relative; top: 0; width: min(100%, 420px); }
+            .tiles { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+            .tile { font-size: 58px; }
+        }
 
         footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: clamp(96px, 12vw, 190px) var(--pad) 28px; }
     </style>
@@ -100,7 +129,7 @@
 
         <div class="sheet">
             <h1 class="cube fit">Cube</h1>
-            <p class="lede">A monospaced display font made of squares. Every letter sits in the same cell, so lines with the same number of characters are always the same length.</p>
+            <p class="lede">A font made of squares. Every character takes up exactly the same space, like the letters on a card machine screen.</p>
             <p class="links">
                 <a href="Cube.zip" download>Download Cube (OTF, TTF, WOFF2)</a>
             </p>
@@ -108,7 +137,7 @@
 
         <section>
             <h2>Try it</h2>
-            <p class="note">Type anything. The lines show the cells.</p>
+            <p class="note">Have a go.</p>
             <div class="sample">
                 <div class="cube fit grid tester" contenteditable="true" spellcheck="false" autocapitalize="off" aria-label="Type to try Cube">type here</div>
             </div>
@@ -116,18 +145,24 @@
 
         <section class="chars">
             <h2>Characters</h2>
-            <p class="note">Capitals and lowercase are the same shapes.</p>
-            <div class="sample">
-                <div class="cube fit" style="--n: 13">abcdefghijklm</div>
-                <div class="cube fit" style="--n: 13">nopqrstuvwxyz</div>
-                <div class="cube fit" style="--n: 13">0123456789</div>
-                <div class="cube fit" style="--n: 13">!?.,:;'"()-/@</div>
+            <p class="note">Hover over one, or just type a letter. Upper and lower case are the same.</p>
+            <div class="inspect">
+                <figure class="stage" aria-live="polite">
+                    <div class="cell" id="cell">
+                        <span class="rule rule-x"></span><span class="rule rule-base"></span>
+                        <span class="rule rule-margin rule-l"></span><span class="rule rule-margin rule-r"></span>
+                        <span class="dim dim-w" id="dim-w">620</span><span class="dim dim-h">500</span>
+                        <span class="cube big" id="big">a</span>
+                    </div>
+                    <figcaption class="about"><span id="name">a and A</span><span id="code">U+0061</span></figcaption>
+                </figure>
+                <div class="tiles" id="tiles" role="listbox" aria-label="Characters in Cube"></div>
             </div>
         </section>
 
         <section>
             <h2>The grid</h2>
-            <p class="note">Four lines of twenty-four characters, twenty-four cells each.</p>
+            <p class="note">Same number of characters, same length. Every time.</p>
             <div class="sample">
                 <div class="cube fit grid" style="--n: 24; --max: 86px">tip 10 15 or 20 percent?</div>
                 <div class="cube fit grid" style="--n: 24; --max: 86px">enter pin then press ok.</div>
@@ -138,7 +173,7 @@
 
         <section>
             <h2>O joins things</h2>
-            <p class="note">A capital O joins the letter after it when both keep their square. OD, QO and QA stay apart.</p>
+            <p class="note">OO, OA, OQ and DO melt into one long shape. Everything else stays apart, because merging would lose the square.</p>
             <div class="sample">
                 <div class="cube fit" style="--n: 14; --max: 120px">OO  OA  OQ  DO</div>
                 <div class="cube fit" style="--n: 14; --max: 120px">OD  QO  QA</div>
@@ -147,7 +182,7 @@
 
         <section>
             <h2>Apostrophes</h2>
-            <p class="note">The letters either side of an apostrophe narrow to make room, and the word stays on the grid.</p>
+            <p class="note">An apostrophe on its own would get a whole square, which looks awful. So the letters next to it slim down and shuffle over to make room.</p>
             <div class="sample">
                 <div class="cube fit grid" style="--n: 16; --max: 110px">don't we're it's</div>
             </div>
@@ -155,7 +190,7 @@
 
         <section>
             <h2>Punctuation</h2>
-            <p class="note">A full stop, comma, colon, semicolon or exclamation mark shares one cell with the space after it.</p>
+            <p class="note">Full stops, commas and colons share a square with the space after them. Otherwise every sentence ends in a big hole.</p>
             <div class="sample">
                 <div class="cube fit grid" style="--n: 17; --max: 104px">wait. ok, sure: yes!</div>
             </div>
@@ -166,5 +201,66 @@
             <a href="Cube.zip" download>Download</a>
         </footer>
     </main>
+    <script>
+    // Characters: hover or focus a tile to see it big; click, arrows or typing a key picks one.
+    (() => {
+        const NAMES = { "!": "exclamation mark", "?": "question mark", ".": "full stop", ",": "comma", ":": "colon", ";": "semicolon",
+            "'": "apostrophe", '"': "quotation mark", "(": "left bracket", ")": "right bracket", "-": "hyphen", "/": "slash", "@": "at sign",
+            "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine" };
+        const chars = [..."abcdefghijklmnopqrstuvwxyz0123456789!?.,:;'\"()-/@", "OO", "OA", "OQ", "DO"];
+        const tiles = document.getElementById("tiles"), cell = document.getElementById("cell");
+        const big = document.getElementById("big"), name = document.getElementById("name"), code = document.getElementById("code"), dimW = document.getElementById("dim-w");
+        const hex = c => "U+" + c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+        let picked = 0;
+        function show(i) {
+            const c = chars[i], lig = c.length > 1;
+            big.textContent = c;
+            cell.classList.toggle("wide", lig);
+            dimW.textContent = lig ? "1240" : "620";
+            if (lig) { name.textContent = c[0] + " and " + c[1] + " join"; code.textContent = "two cells"; }
+            else if (/[a-z]/.test(c)) { name.textContent = c + " and " + c.toUpperCase(); code.textContent = hex(c); }
+            else { name.textContent = NAMES[c]; code.textContent = hex(c); }
+        }
+        function pick(i, focus) {
+            tiles.children[picked].setAttribute("aria-selected", "false");
+            tiles.children[picked].tabIndex = -1;
+            picked = (i + chars.length) % chars.length;
+            const t = tiles.children[picked];
+            t.setAttribute("aria-selected", "true");
+            t.tabIndex = 0;
+            if (focus) t.focus();
+            show(picked);
+        }
+        chars.forEach((c, i) => {
+            const b = document.createElement("button");
+            b.className = "tile" + (c.length > 1 ? " wide" : "");
+            b.type = "button";
+            b.setAttribute("role", "option");
+            b.setAttribute("aria-selected", "false");
+            b.setAttribute("aria-label", c.length > 1 ? c[0] + c[1] + " ligature" : (NAMES[c] || c));
+            b.tabIndex = -1;
+            b.textContent = c;
+            b.addEventListener("mouseenter", () => show(i));
+            b.addEventListener("mouseleave", () => show(picked));
+            b.addEventListener("click", () => pick(i, false));
+            tiles.appendChild(b);
+        });
+        pick(0, false);
+        tiles.addEventListener("keydown", e => {
+            const cols = Math.max(1, Math.round(tiles.clientWidth / tiles.children[0].offsetWidth));
+            const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[e.key];
+            if (step) { e.preventDefault(); pick(picked + step, true); }
+        });
+        // Typing a character anywhere (outside the tester) picks it, if the section is on screen.
+        const section = tiles.closest("section");
+        let onScreen = false;
+        new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; }).observe(section);
+        document.addEventListener("keydown", e => {
+            if (!onScreen || e.metaKey || e.ctrlKey || e.altKey || e.target.isContentEditable || e.key.length !== 1) return;
+            const i = chars.indexOf(e.key.toLowerCase());
+            if (i >= 0) { e.preventDefault(); pick(i, false); }
+        });
+    })();
+    </script>
 </body>
 </html>
