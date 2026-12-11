@@ -14,24 +14,25 @@
     <link rel="canonical" href="https://lunamustfa.com/cube/">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%228%22 y=%2216%22 width=%2284%22 height=%2268%22 rx=%2214%22 fill=%22%23323031%22/><rect x=%2224%22 y=%2232%22 width=%2252%22 height=%2236%22 rx=%225%22 fill=%22white%22/><rect x=%2240%22 y=%2241%22 width=%2220%22 height=%2218%22 rx=%223%22 fill=%22%23323031%22/></svg>">
     <link rel="preload" href="fonts/Cube-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        /* The look is the Plaintext one: white newsprint, ink, Geist Mono. Display type is Cube itself. */
+        /* The look is the Plaintext one: white newsprint and ink. Mono is IBM Plex Mono, as on lunamustfa.com. Display type is Cube itself. */
         @font-face { font-family: "Cube"; src: url("fonts/Cube-Regular.woff2") format("woff2"); font-display: block; }
-        @font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
         :root {
             --ink: #323031;
             --paper: #fff;
             --soft: rgba(50, 48, 49, 0.56);
             --line: rgba(50, 48, 49, 0.18);
-            --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+            --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
             --pad: clamp(16px, 3vw, 40px);
             --measure: min(1480px, 100vw);
         }
         *, *::before, *::after { box-sizing: border-box; }
         html { background: var(--paper); -webkit-text-size-adjust: 100%; }
-        body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 450 15px/1.5 var(--mono); -webkit-font-smoothing: antialiased; }
+        body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font: 400 16px/1.45 var(--mono); -webkit-font-smoothing: antialiased; }
 
         /* Newsprint: halftone and grain over the whole sheet. */
         body::after {
@@ -46,8 +47,9 @@
         :where(a, [contenteditable]):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
         h1, h2, p { margin: 0; font-weight: 400; }
 
-        /* Cube text is pressed into the paper. */
-        .cube { font-family: "Cube", var(--mono); font-feature-settings: "liga" 1, "calt" 1; line-height: 0.8; white-space: pre; filter: url(#ink); }
+        /* All type is pressed into the paper, as on lunamustfa.com: ink bleed, multiplied into the sheet. */
+        .top, .lede, .links, h2, .note, footer { filter: url(#ink); mix-blend-mode: multiply; }
+        .cube { font-family: "Cube", var(--mono); font-feature-settings: "liga" 1, "calt" 1; line-height: 0.8; white-space: pre; filter: url(#ink); mix-blend-mode: multiply; }
         /* Size a line so its --n cells fit the column. */
         .fit { font-size: min(var(--max, 96px), calc((var(--measure) - 2 * var(--pad)) / (var(--n) * 0.62))); }
         .grid { width: fit-content; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 0.62em); box-shadow: inset -1px 0 var(--line); }
