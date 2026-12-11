@@ -48,7 +48,7 @@
         h1, h2, p { margin: 0; font-weight: 400; }
 
         /* All type is pressed into the paper, as on lunamustfa.com: ink bleed, multiplied into the sheet. */
-        .top, .lede, .links, h2, .note, footer { filter: url(#ink); mix-blend-mode: multiply; }
+        .top, .lede, .links, h2, .note, footer > * { filter: url(#ink); mix-blend-mode: multiply; }
         .cube { font-family: "Cube", var(--mono); font-feature-settings: "liga" 1, "calt" 1; line-height: 0.8; white-space: pre; filter: url(#ink); mix-blend-mode: multiply; }
         /* Size a line so its --n cells fit the column. */
         .fit { font-size: min(var(--max, 96px), calc((var(--measure) - 2 * var(--pad)) / (var(--n) * 0.62))); }
@@ -57,22 +57,24 @@
         /* Small screens: the ink press roughens small type more than it prints it. */
         @media (max-width: 640px) { .cube:not(h1) { filter: none; } }
 
-        main { max-width: 1480px; margin: 0 auto; }
-        .top { display: flex; justify-content: space-between; gap: 16px; padding: 22px var(--pad) 0; font-size: 15px; }
+        /* Each band runs edge to edge; its content keeps to one 1480px column. */
+        :root { --gutter: max(var(--pad), calc((100% - 1480px) / 2 + var(--pad))); }
+        .top { display: flex; justify-content: space-between; gap: 16px; padding: 22px var(--gutter) 0; font-size: 15px; }
 
-        .sheet { min-height: calc(100svh - 50px); padding: 0 var(--pad) var(--pad); display: flex; flex-direction: column; justify-content: center; gap: clamp(28px, 4vw, 56px); }
+        .sheet { min-height: calc(100svh - 50px); padding: 0 var(--gutter) var(--pad); display: flex; flex-direction: column; justify-content: center; gap: clamp(28px, 4vw, 56px); }
         h1 { --n: 4; --max: 420px; margin-left: -0.035em; }
         .lede { max-width: 38ch; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.45; }
         .links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; }
 
-        section { padding: clamp(72px, 9vw, 150px) var(--pad) 0; }
-        h2 { font-size: 15px; font-weight: 500; }
-        section p.note { max-width: 52ch; margin-top: 6px; }
+        section { position: relative; padding: clamp(80px, 9vw, 150px) var(--gutter); }
+        h2 { font-size: clamp(30px, 3.6vw, 56px); font-weight: 500; line-height: 1.02; letter-spacing: -0.03em; }
+        section p.note { max-width: 52ch; margin-top: 10px; }
+        .try p.note { margin-top: 0; }
         .sample { margin-top: clamp(22px, 3vw, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.6vw, 22px); }
 
-        .tester { --n: 24; --max: 86px; min-width: 6em; min-height: 0.8em; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: var(--ink); }
+        .tester { width: 100%; min-height: 1.6em; padding-top: 0.2em; font-size: clamp(64px, 11vw, 168px); outline: none; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: var(--paper); }
         /* Characters: one glyph big on its cell, every glyph as a tile. */
-        .inspect { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(22px, 3vw, 40px); align-items: start; }
+        .inspect { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(22px, 3vw, 40px); align-items: start; }
         .stage { position: sticky; top: 24px; margin: 0; border: 1px solid var(--line); aspect-ratio: 1 / 1; display: flex; flex-direction: column; container-type: inline-size; }
         .cell { --k: 0.62; --f: 62cqw; position: relative; margin: auto; width: calc(var(--f) * var(--k)); height: var(--f); font: var(--f)/1 "Cube", var(--mono); }
         .cell.wide { --k: 1.24; --f: 38cqw; }
@@ -89,8 +91,8 @@
         .big { position: absolute; inset: 0; display: block; line-height: 1; }
         .about { display: flex; justify-content: space-between; gap: 16px; padding: 12px 14px; border-top: 1px solid var(--line); filter: url(#ink); mix-blend-mode: multiply; }
 
-        .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); filter: url(#ink-soft); mix-blend-mode: multiply; }
-        .tile { appearance: none; margin: 0; padding: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); aspect-ratio: 1 / 1.15; display: grid; place-items: center; font: 72px/1 "Cube", var(--mono); font-feature-settings: "liga" 1; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+        .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); filter: url(#ink-soft); mix-blend-mode: multiply; }
+        .tile { appearance: none; margin: 0; padding: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); aspect-ratio: 1 / 1.15; display: grid; place-items: center; font: 104px/1 "Cube", var(--mono); font-feature-settings: "liga" 1; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
         .tile.wide { grid-column: span 2; aspect-ratio: auto; }
         .tile:hover { background: rgba(50, 48, 49, 0.07); }
         .tile[aria-selected="true"] { background: var(--ink); color: var(--paper); }
@@ -98,18 +100,17 @@
         @media (max-width: 760px) {
             .inspect { grid-template-columns: 1fr; }
             .stage { position: relative; top: 0; width: min(100%, 420px); }
-            .tiles { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
-            .tile { font-size: 58px; }
+            .tiles { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); }
+            .tile { font-size: 62px; }
         }
 
-        footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: clamp(96px, 12vw, 190px) var(--pad) 28px; }
+        footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 28px var(--gutter); position: relative; }
 
         /* The grid: four random lines that always end on the same rule. */
         .rows-wrap { margin-top: clamp(22px, 3vw, 40px); }
         .rows { position: relative; width: fit-content; display: flex; flex-direction: column; gap: 0.35em; padding: 0.5em 0; }
-        .row { min-height: 0.8em; background: repeating-linear-gradient(90deg, rgba(50, 48, 49, 0.1) 0 1px, transparent 1px 0.62em); }
-        .rows.normal .row { font-family: Georgia, "Times New Roman", serif; font-feature-settings: normal; background: none; filter: none; line-height: 0.8; }
-        .end { position: absolute; top: 0; bottom: 0; left: var(--end, 100%); width: 0; border-left: 1.5px solid var(--ink); }
+        .row { min-height: 0.8em; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 0.62em); }
+        .end { position: absolute; top: 0; bottom: 0; left: var(--end, 100%); width: 0; border-left: 1.5px solid var(--paper); }
         .end span { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); padding-bottom: 6px; font: 400 13px/1 var(--mono); filter: url(#ink); mix-blend-mode: multiply; }
         .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
         .btn { padding: 7px 14px; border: 1px solid var(--ink); border-radius: 2px; background: var(--paper); color: var(--ink); font: 400 14px/1.3 var(--mono); cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
@@ -133,6 +134,17 @@
             .acc { flex-direction: column; height: 560px; }
             .acc-in { font-size: 8.4cqw; }
         }
+
+        /* Dark bands: paper-coloured type on ink, with the newsprint printed back over in reverse. */
+        .dark { background: var(--ink); color: var(--paper); }
+        .dark * { mix-blend-mode: normal; }
+        .dark::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: url("texture/halftone.svg") 0 0 / 240px 240px, url("texture/grain.svg") 0 0 / 240px 240px; mix-blend-mode: screen; filter: invert(1); opacity: 0.12; }
+        .dark > * { position: relative; }
+        .dark ::selection { color: var(--ink); background: var(--paper); }
+        .dark .grid { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 0.62em); box-shadow: none; }
+        .dark .btn { border-color: var(--paper); background: transparent; color: var(--paper); }
+        .dark .btn:hover { background: var(--paper); color: var(--ink); }
+        .dark :where(a, [contenteditable], .btn):focus-visible { outline-color: var(--paper); }
     </style>
 </head>
 <body>
@@ -174,11 +186,10 @@
             </p>
         </div>
 
-        <section>
-            <h2>Try it</h2>
+        <section class="dark try">
             <p class="note">Have a go.</p>
             <div class="sample">
-                <div class="cube fit grid tester" contenteditable="true" spellcheck="false" autocapitalize="off" aria-label="Type to try Cube">type here</div>
+                <div class="cube grid tester" contenteditable="true" spellcheck="false" autocapitalize="off" aria-label="Type to try Cube">type here</div>
             </div>
         </section>
 
@@ -199,18 +210,16 @@
             </div>
         </section>
 
-        <section class="lines">
+        <section class="dark lines">
             <h2>The grid</h2>
-            <p class="note">Four lines of random characters. Shuffle them as much as you like, they always finish in the same place.</p>
             <div class="rows-wrap" id="rows-wrap">
                 <div class="rows" id="rows">
                     <div class="cube row"></div><div class="cube row"></div><div class="cube row"></div><div class="cube row"></div>
-                    <span class="end" id="end"><span id="end-n">100</span></span>
+                    <span class="end" id="end"><span id="end-n">24</span></span>
                 </div>
             </div>
             <p class="controls">
                 <button class="btn" id="shuffle" type="button">Shuffle</button>
-                <button class="btn" id="compare" type="button" aria-pressed="false">Try a normal font</button>
             </p>
         </section>
 
@@ -240,7 +249,7 @@
         </section>
 
 
-        <footer>
+        <footer class="dark">
             <span>Cube, by Luna Mustfa, 2026</span>
             <a href="Cube.zip" download>Download</a>
         </footer>
@@ -248,7 +257,7 @@
     <script>
     // The grid: four lines of random characters, all the same number of cells.
     (() => {
-        const SET = "abcdefghijklmnopqrstuvwxyz0123456789!?.,:;-/@()";
+        const SET = "abcdefghijklmnopqrstuvwxyz0123456789";
         const wrap = document.getElementById("rows-wrap"), box = document.getElementById("rows");
         const rows = [...box.querySelectorAll(".row")], endN = document.getElementById("end-n");
         const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -257,8 +266,7 @@
         const draw = ls => rows.forEach((r, i) => { r.textContent = ls[i]; });
         function fit() {
             const w = wrap.clientWidth;
-            // As many as 100, but never smaller than 14px type.
-            n = Math.max(12, Math.min(100, Math.floor(w / (14 * 0.62))));
+            n = 24;
             box.style.fontSize = (w / (n * 0.62)) + "px";
             box.style.setProperty("--end", (n * 0.62) + "em");
             endN.textContent = n;
@@ -277,13 +285,6 @@
             requestAnimationFrame(tick);
         }
         document.getElementById("shuffle").addEventListener("click", shuffle);
-        const cmp = document.getElementById("compare");
-        cmp.addEventListener("click", () => {
-            const on = cmp.getAttribute("aria-pressed") !== "true";
-            cmp.setAttribute("aria-pressed", on);
-            cmp.textContent = on ? "Back to Cube" : "Try a normal font";
-            box.classList.toggle("normal", on);
-        });
         new ResizeObserver(fit).observe(wrap);
     })();
 
