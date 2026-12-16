@@ -24,3 +24,7 @@ python3 -m http.server 8765
 ```
 
 Changes show live and stick in that browser. To make them real, copy them from "Copy settings" into `style.css`, and update `DEFAULTS` at the top of `tune.js` to match.
+
+## Portfolio
+
+`lunamustfa.com/portfolio` shows the portfolio from its own site, password page included (`netlify/edge-functions/portfolio.js`). Nothing from it is kept in this repo, which is public.
