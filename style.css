@@ -88,7 +88,12 @@ body {
    small canvas, sewn into the cloth. Click one to unpick it. */
 .motif {
     position: absolute;
-    pointer-events: auto;
+    pointer-events: none; /* stitches.js works out which stitch was clicked */
+}
+
+.on-stitch,
+.on-stitch * {
+    cursor: pointer;
 }
 
 /* the satin stitch round the photo and the stitched heading, over the page */
@@ -126,11 +131,6 @@ header,
 
 .sewn-words .emoji {
     color: var(--textColour);
-}
-
-/* the paragraph's stitches let clicks through to its links */
-.motif--still {
-    pointer-events: none;
 }
 
 @media print {

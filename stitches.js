@@ -266,7 +266,7 @@
         m.hw = reach(0);
         m.hh = reach(1);
         m.canvas = document.createElement('canvas');
-        m.canvas.className = 'motif' + (m.border || m.words ? ' motif--over' : '') + (m.still ? ' motif--still' : '');
+        m.canvas.className = 'motif' + (m.border || m.words ? ' motif--over' : '');
         m.canvas.setAttribute('aria-hidden', 'true');
         m.canvas.style.cssText = `left:${Math.round(m.x) - m.hw}px;top:${Math.round(m.y) - m.hh}px;width:${m.hw * 2}px;height:${m.hh * 2}px`;
         m.canvas._motif = m;
@@ -307,7 +307,7 @@
     // Unpick the stitches round the pointer, one after another.
     function unpick(m, e) {
         const near = nearest(m, ...inside(m, e));
-        if (!near.length || near[0][0] > REACH) return;
+        if (!near.length) return;
         const some = m.border ? 20 : m.words ? 70 : Math.max(5, Math.ceil(m.items.length * 0.14));
         const going = near.slice(0, some).map((n) => n[1]);
         // a knot or a loop is one thread, so it comes out whole
@@ -329,12 +329,39 @@
         };
         requestAnimationFrame(frame);
     }
-    document.addEventListener('click', (e) => { if (e.target._motif) unpick(e.target._motif, e); });
+    // What's under the pointer is worked out from the stitches themselves, not
+    // from which box is on top: the canvases overlap each other, the heading
+    // and the text column, and none of those should get in a stitch's way.
+    const REACH_TOUCH = 13; // fingers are less exact
+    function under(e) {
+        // links, and words being selected, come first
+        if (e.target.closest && e.target.closest('a')) return null;
+        const reach = e.pointerType === 'touch' ? REACH_TOUCH : REACH;
+        let found = null, closest = reach;
+        for (const m of sewnOn) {
+            if (m.still) continue;
+            const [x, y] = inside(m, e);
+            if (Math.abs(x) > m.hw || Math.abs(y) > m.hh) continue;
+            const near = nearest(m, x, y)[0];
+            if (near && near[0] <= closest) { found = m; closest = near[0]; }
+        }
+        return found;
+    }
+    // A tap is followed from finger down to finger up, because iPhones don't
+    // send clicks for things that aren't links or buttons. Scrolling, dragging
+    // and selecting words don't count.
+    let down = null;
+    document.addEventListener('pointerdown', (e) => { down = e.isPrimary && e.button === 0 ? [e.clientX, e.clientY] : null; });
+    document.addEventListener('pointercancel', () => { down = null; });
+    document.addEventListener('pointerup', (e) => {
+        const tap = down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8;
+        down = null;
+        if (!tap || String(window.getSelection())) return;
+        const m = under(e);
+        if (m) unpick(m, e);
+    });
     document.addEventListener('pointermove', (e) => {
-        const m = e.target._motif;
-        if (!m) return;
-        const near = nearest(m, ...inside(m, e))[0];
-        m.canvas.style.cursor = near && near[0] <= REACH ? 'pointer' : '';
+        if (e.pointerType !== 'touch') document.documentElement.classList.toggle('on-stitch', !!under(e));
     });
 
     // Lay everything out. Only done again when the page's layout really
