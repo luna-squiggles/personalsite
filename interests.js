@@ -6,7 +6,6 @@ const INTERESTS = [
     { text: 'photography', emoji: ' 📷' },
     { text: 'writing', emoji: ' 🖊️' },
     { text: 'ice skating', emoji: ' ⛸️' },
-    { text: 'guitar', emoji: ' 🎵' },
     { text: 'sailing', emoji: ' ⛵' }
 ];
 

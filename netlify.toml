@@ -2,3 +2,32 @@
 # UI: Site configuration → Build & deploy → Post processing → Prerendering.
 [build]
   publish = "."
+
+# The CV is at /CV (or /cv). It isn't linked from the page or in the sitemap,
+# and search engines are asked to leave it out.
+[[redirects]]
+  from = "/CV"
+  to = "/cv/luna-mustfa-cv.pdf"
+  status = 200
+
+[[redirects]]
+  from = "/cv"
+  to = "/cv/luna-mustfa-cv.pdf"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/cv/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Content-Disposition = "inline; filename=\"Luna Mustfa CV.pdf\""
+
+[[headers]]
+  for = "/CV"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/cv"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" style="background-color: #fffcf5;">
+<html lang="en" style="background-color: #f6f0e4;">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- Primary Meta Tags -->
-    <meta name="description" content="Luna Mustfa leads communications for the UK Minister of State for AI.">
+    <meta name="description" content="Hiya, I'm Luna Mustfa. I make things.">
     <meta name="keywords" content="Luna Mustfa, blog, policy, political communications, AI">
     <meta name="author" content="Luna Mustfa">
     <meta name="robots" content="index, follow">
@@ -18,10 +18,10 @@
       "name": "Luna Mustfa",
       "url": "https://lunamustfa.com",
       "sameAs": [
-        "https://lunamustfa.substack.com/"
+        "https://lunamustfa.substack.com/",
+        "https://x.com/lunamosstfa"
       ],
-      "jobTitle": "Head of Communications",
-      "description": "Leads communications for the UK Minister of State for AI",
+      "description": "Makes things",
       "knowsAbout": [
         "Politics",
         "Political Communications",
@@ -37,6 +37,7 @@
     
     <link rel="stylesheet" href="style.css">
     
+    <link rel="preload" as="image" href="texture/paper.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
@@ -58,16 +59,6 @@
             <feComposite in="bled" in2="holes" operator="out" result="starved"/>
             <feMerge><feMergeNode in="halo"/><feMergeNode in="starved"/></feMerge>
         </filter>
-        <!-- Thread: the same treatment as the ink, a touch stronger, for the cross stitches. -->
-        <filter id="thread" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-            <feGaussianBlur in="rough" stdDeviation="0.5" result="soft"/>
-            <feComponentTransfer in="soft" result="bled"><feFuncA type="linear" slope="1.6" intercept="-0.06"/></feComponentTransfer>
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="tooth"/>
-            <feColorMatrix in="tooth" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 7 -5" result="holes"/>
-            <feComposite in="bled" in2="holes" operator="out" result="starved"/>
-        </filter>
         <!-- Fray: the photo's edges eaten into by noise, the middle left untouched. -->
         <filter id="fray" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
             <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="6" result="noise"/>
@@ -85,22 +76,25 @@
         <section>
             <div class="container">
                 <header>Hiya, I'm Luna ✨</header>
-                <p>I make things— can't decide if I should call myself <span id="role-prefix"></span><a href="#role"><span id="role"></span></a><span id="role-emoji"></span>.
+                <p>I make things— can't decide if I should call myself <span id="role-prefix"></span><a href="#role"><span id="role"></span></a><span id="role-emoji" class="emoji"></span>.
                 <br><br>
-                There's lots of things I enjoy~ maybe you like <a href='.'><span id="word"></span></a><span id="emoji"></span> too?
+                There's lots of things I enjoy~ maybe you like <a href='.'><span id="word"></span></a><span id="emoji" class="emoji"></span> too?
                 <br><br>
-                If you fancy you can check out my <a href='https://lunamustfa.substack.com/'>blog</a> 🖋️ or just drop me an email at <a href="mailto:luna@useplaintext.co">luna@useplaintext.co</a> 🚀
+                If you fancy you can check out my <a href='https://lunamustfa.substack.com/'>blog</a> <span class="emoji">🖋️</span>, find me on <a href="https://x.com/lunamosstfa" rel="me">X</a> <span class="emoji">🐦</span> or just drop me an email at <a href="mailto:lunamustfa@gmail.com">lunamustfa@gmail.com</a> <span class="emoji">🚀</span>
                 <br><br>
-                Catch me <span id="location-prefix"></span><a href="#"><span id="location"></span></a><span id="location-emoji"></span>!</p>
+                Catch me <span id="location-prefix"></span><a href="#"><span id="location"></span></a><span id="location-emoji" class="emoji"></span>!</p>
 
                 <picture class="photo">
                     <source type="image/webp" srcset="images/luna-800.webp 800w, images/luna-1600.webp 1600w" sizes="(max-width: 768px) 90vw, 48rem">
-                    <img src="images/luna-1600.jpg" width="1600" height="1067" alt="Luna at the DJ decks, smiling at the camera" loading="lazy" decoding="async">
+                    <!-- decoded straight away: in the background, Safari can forget to paint it under the fray filter -->
+                    <img src="images/luna-1600.jpg" width="1600" height="1067" alt="Luna at the DJ decks, smiling at the camera" decoding="sync">
                 </picture>
             </div>
         </section>
 
         <script src="interests.js"></script>
+        <script src="thread.js"></script>
+        <script src="embroidery.js"></script>
         <script src="stitches.js"></script>
         <script>
             // the cloth tuner (tune.js): local previews only, with ?tune (see README.md)

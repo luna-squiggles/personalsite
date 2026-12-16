@@ -2,13 +2,25 @@
 
 Plain HTML, CSS and JS. Netlify publishes the repo root on every push to `main`.
 
-## Cloth tuner
+## Embroidery
 
-`tune.js` is a panel for adjusting the cloth background: the weave (type, threads, width, spacing, irregularity, noise and so on), the colours, and how strongly each texture layer is blended in. It's switched off on the live site. To use it, preview locally and add `?tune`:
+Everything sewn on the page is drawn in the browser, once per visit, stitch by stitch. Nothing keeps running afterwards.
+
+- `thread.js` draws the thread. It builds a height map of every stitch (strands, twist, stray fibres) and lights it with WebGL 2: sheen that follows the thread's direction, and dark crevices between threads.
+- `embroidery.js` holds the motifs, each a small function under `MOTIFS`, and the thread colours. `FLOSS` is how thick the thread is.
+- `stitches.js` scatters the motifs, sews the border round the photo, stitches the words over the real text (which stays underneath, see-through, for links, search and screen readers) and unpicks things when clicked. To add a motif, write it in `embroidery.js` and add its name to `BIG` or `SMALL`.
+
+Without WebGL 2 the page falls back to plain type on cloth. People who ask their device for more contrast get plain type too. Anything in an `.emoji` span isn't stitched: wrap any new emoji in the paragraph in one.
+
+## Cloth and paper
+
+`texture/bake.py` makes the weave (`cloth.webp`) and the creased paper over the photo (`paper.webp`); how to run it is at the top of the file. The paper comes from [Texturelabs](https://texturelabs.org) Paper 289. Its terms allow use on a website but not sharing the original file, so don't commit the original here. How strongly the creases show is the `opacity` of `.photo::after` in `style.css`.
+
+To adjust how strongly each cloth layer shows, preview locally and add `?tune`:
 
 ```sh
 python3 -m http.server 8765
 # then open http://localhost:8765/?tune
 ```
 
-Changes show live and stick in that browser. The live site doesn't generate anything: it uses a baked weave tile (`texture/weave.webp`) and fixed layer settings in `style.css` (the `.cloth-layer` rules). To make new settings real, use "Download weave" (convert it to WebP and replace `texture/weave.webp`), and copy the strengths and blend modes from "Copy settings" into those CSS rules. Also update `DEFAULTS` at the top of `tune.js` so the panel starts from what's live.
+Changes show live and stick in that browser. To make them real, copy them from "Copy settings" into `style.css`, and update `DEFAULTS` at the top of `tune.js` to match.
