@@ -1,107 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" style="background-color: #f6f0e4;">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Primary Meta Tags -->
-    <meta name="description" content="Hiya, I'm Luna Mustfa. I make things.">
-    <meta name="keywords" content="Luna Mustfa, blog, policy, political communications, AI">
-    <meta name="author" content="Luna Mustfa">
-    <meta name="robots" content="index, follow">
-    
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Luna Mustfa",
-      "url": "https://lunamustfa.com",
-      "sameAs": [
-        "https://lunamustfa.substack.com/",
-        "https://x.com/lunamosstfa"
-      ],
-      "description": "Makes things",
-      "knowsAbout": [
-        "Politics",
-        "Political Communications",
-        "Policy Research",
-        "Data Analysis"
-      ]
-    }
-    </script>
-    
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
-    
-    <title>Luna Mustfa</title>
-    
-    <link rel="stylesheet" href="style.css">
-    
-    <link rel="preload" as="image" href="texture/paper.webp">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luna Mustfa</title>
+<meta name="description" content="Hiya, I'm Luna Mustfa. I make things.">
+<link rel="canonical" href="https://lunamustfa.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Luna Mustfa",
+  "url": "https://lunamustfa.com",
+  "sameAs": [
+    "https://lunamustfa.substack.com/",
+    "https://x.com/lunamosstfa"
+  ],
+  "description": "Makes things",
+  "knowsAbout": [
+    "Politics",
+    "Political Communications",
+    "Policy Research",
+    "Data Analysis"
+  ]
+}
+</script>
+<script>document.documentElement.className = 'wait'; setTimeout(() => document.documentElement.classList.remove('wait'), 4000);</script>
+<link rel="preload" href="assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/luna-ink-wide.webp" as="image">
+<link rel="stylesheet" href="assets/style.css">
 </head>
-    
-    
 <body>
-    <!-- Ink bleed for the type, as on plaintextprint.com: rough edges, a slight spread, a faint halo and specks where the ink didn't take. -->
-    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
-        <filter id="ink" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="noise"/>
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="rough"/>
-            <feGaussianBlur in="rough" stdDeviation="0.45" result="soft"/>
-            <feComponentTransfer in="soft" result="bled"><feFuncA type="linear" slope="1.6" intercept="-0.06"/></feComponentTransfer>
-            <feGaussianBlur in="rough" stdDeviation="1.4" result="wide"/>
-            <feComponentTransfer in="wide" result="halo"><feFuncA type="linear" slope="0.22"/></feComponentTransfer>
-            <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="tooth"/>
-            <feColorMatrix in="tooth" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 7 -5.2" result="holes"/>
-            <feComposite in="bled" in2="holes" operator="out" result="starved"/>
-            <feMerge><feMergeNode in="halo"/><feMergeNode in="starved"/></feMerge>
-        </filter>
-        <!-- Fray: the photo's edges eaten into by noise, the middle left untouched. -->
-        <filter id="fray" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="2" seed="6" result="noise"/>
-            <feDisplacementMap in="SourceAlpha" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" result="edge"/>
-            <feComposite in="SourceGraphic" in2="edge" operator="in"/>
-        </filter>
-    </svg>
-    <div class="cloth" aria-hidden="true">
-        <div class="cloth-layer cloth-layer--weave"></div>
-        <div class="cloth-layer cloth-layer--slub"></div>
-        <div class="cloth-layer cloth-layer--mottle"></div>
-        <div class="cloth-layer cloth-layer--fibre"></div>
-    </div>
-    <main>
-        <section>
-            <div class="container">
-                <header>Hiya, I'm Luna ✨</header>
-                <p>I make things— can't decide if I should call myself <span id="role-prefix"></span><a href="#role"><span id="role"></span></a><span id="role-emoji" class="emoji"></span>.
-                <br><br>
-                There's lots of things I enjoy~ maybe you like <a href='.'><span id="word"></span></a><span id="emoji" class="emoji"></span> too?
-                <br><br>
-                If you fancy you can check out my <a href='https://lunamustfa.substack.com/'>blog</a> <span class="emoji">🖋️</span>, find me on <a href="https://x.com/lunamosstfa" rel="me">X</a> <span class="emoji">🐦</span> or just drop me an email at <a href="mailto:lunamustfa@gmail.com">lunamustfa@gmail.com</a> <span class="emoji">🚀</span>
-                <br><br>
-                Catch me <span id="location-prefix"></span><a href="#"><span id="location"></span></a><span id="location-emoji" class="emoji"></span>!</p>
+<main id="poster">
+  <figure id="photo"><img src="assets/luna-ink-wide.webp" alt="Luna at the decks, looking over her shoulder and smiling" width="1600" height="1067"></figure>
+  <canvas id="back" aria-hidden="true"></canvas>
+  <div id="letters"></div>
+  <canvas id="front" aria-hidden="true"></canvas>
+  <div id="rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
-                <picture class="photo">
-                    <source type="image/webp" srcset="images/luna-800.webp 800w, images/luna-1600.webp 1600w" sizes="(max-width: 768px) 90vw, 48rem">
-                    <!-- decoded straight away: in the background, Safari can forget to paint it under the fray filter -->
-                    <img src="images/luna-1600.jpg" width="1600" height="1067" alt="Luna at the DJ decks, smiling at the camera" decoding="sync">
-                </picture>
-            </div>
-        </section>
-
-        <script src="interests.js"></script>
-        <script src="thread.js"></script>
-        <script src="embroidery.js"></script>
-        <script src="stitches.js"></script>
-        <script>
-            // the cloth tuner (tune.js): local previews only, with ?tune (see README.md)
-            if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]tune\b/.test(location.search)) {
-                document.body.append(Object.assign(document.createElement('script'), { src: 'tune.js' }));
-            }
-        </script>
-    </main>
+  <div id="words">
+    <h1 class="copy above" data-col="0">Hiya, I'm <span class="sr">Luna</span></h1>
+    <p class="copy" data-col="0">I make things, can't decide if I should call myself <br><span class="flick"></span></p>
+    <p class="copy" data-col="1">There's lots of things I enjoy, maybe you like <br><span class="flick"></span> <br>too?</p>
+    <p class="copy above" data-col="2">Catch me <br><span class="flick"></span></p>
+    <p class="copy above" data-col="3">Check out <a href="https://lunamustfa.substack.com/">my blog</a>, find me <a href="https://x.com/lunamosstfa">on X</a>, or drop me an email&nbsp;at <a href="mailto:lunamustfa@gmail.com">lunamustfa<wbr>@gmail.com</a>. Or just <span id="wave" role="button" tabindex="0" aria-label="wave, makes the letters wave">wave</span>.</p>
+  </div>
+  <button id="opener" aria-expanded="false" aria-label="Show the whole photo"><span class="tab" data-word="Close">Close</span></button>
+</main>
+<script src="assets/poster.js"></script>
 </body>
 </html>

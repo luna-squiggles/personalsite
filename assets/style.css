@@ -1,0 +1,124 @@
+/* Familjen Grotesk, SIL OFL 1.1. The giant letters are Big Shoulders Black (SIL OFL 1.1), redrawn to fit in poster.js */
+@font-face{font-family:Cube;src:url(Cube-Regular.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Familjen Grotesk";src:url(FamiljenGrotesk.woff2) format("woff2");font-weight:400 700;font-display:block}
+:root{--ground:#ff9ed1;--ink:#33040f;--pad:20px;--size:24px;--rule:3px}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ground);-webkit-text-size-adjust:100%}
+body{color:var(--ink);font:600 var(--size)/1.16 "Familjen Grotesk",sans-serif;letter-spacing:-.012em;overflow-x:hidden}
+#poster{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--ground);user-select:none;-webkit-user-select:none}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.wait #poster{visibility:hidden}
+#photo{position:absolute;top:0;bottom:0;right:0;width:20%;overflow:hidden}
+#photo img{position:absolute;left:0;top:0;width:auto;height:100%;max-width:none;display:block}
+#opener{position:absolute;overflow:hidden;overflow:clip;top:0;bottom:0;right:0;width:20%;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#opener:focus-visible{outline:4px solid var(--ground);outline-offset:-10px}
+/* The Close tab, on the photo and on the sheets. Ink rises through it, turning the word pink exactly where it has reached */
+.tab{position:absolute;top:var(--pad);right:var(--pad);padding:.3em .6em .36em;background:var(--ground);will-change:transform;transition:translate .16s cubic-bezier(.3,.7,.2,1)}
+#opener .tab{visibility:hidden}
+.tab::after{content:attr(data-word)/"";position:absolute;inset:0;padding:inherit;background:var(--ink);color:var(--ground);clip-path:inset(100% 0 0 0);transition:clip-path .32s cubic-bezier(.3,.7,.2,1)}
+@media (hover:hover){.opened #opener .tab:hover::after,.close:hover .tab::after{clip-path:inset(0)}}
+.opened #opener:focus-visible .tab::after,.opened #opener:active .tab::after,.close:focus-visible .tab::after,.close:active .tab::after{clip-path:inset(0)}
+.opened #opener:active .tab,.close:active .tab{translate:0 5px}
+.opened #opener:focus-visible,.close:focus-visible{outline:0}
+.opened #opener:focus-visible .tab,.close:focus-visible .tab{outline:4px solid var(--ground);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.tab,.tab::after{transition:none}}
+/* The spiced printing lies over the whole poster and lets every touch through */
+#latte{position:absolute;inset:0;background:var(--ground);color:var(--ink);pointer-events:none;overflow:hidden}
+#latte *{pointer-events:none!important}
+/* Sheets that open out of a word */
+#sheet{position:fixed;top:0;bottom:0;left:0;right:0;color:var(--ink);border:solid var(--ink);border-width:0 var(--rule);overflow:hidden}
+#sheet .inner{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;padding:calc(var(--pad)*1.2) var(--pad) calc(var(--pad)*2)}
+#sheet .inner{display:flex;flex-direction:column}
+#sheet h2{font:inherit;font-size:2.8em;line-height:1;letter-spacing:-.035em;padding-right:1.9em;margin-bottom:.5em;text-wrap:balance}
+#sheet ol,#sheet ul{list-style:none;padding:0;margin:0 calc(var(--pad)*-1);border-bottom:var(--rule) solid var(--ink)}
+#sheet li{border-top:var(--rule) solid var(--ink);display:flex}
+#sheet .row{position:relative;flex:1;display:flex;align-items:center;gap:.8em;padding:.55em var(--pad);color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+#sheet .row::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+#sheet .row>:not(.sr){position:relative;transition:color .16s}
+#sheet .by{margin-left:auto;text-align:right}
+#sheet .no{width:1.1em;font-variant-numeric:tabular-nums}
+#sheet .row:focus-visible{outline:0}
+#sheet .row:focus-visible::before,#sheet .row.on::before,#sheet .row:active::before{transform:none}
+#sheet .row:focus-visible>*,#sheet .row.on>*,#sheet .row:active>*{color:var(--ground)}
+@media (hover:hover){#sheet .row:hover::before{transform:none}#sheet .row:hover>*{color:var(--ground)}}
+#sheet p{margin:auto 0 0;padding-top:1em}
+/* The record sleeve: tracks share out the height */
+#sheet.music ol{flex:1;display:flex;flex-direction:column;border-bottom:0;margin-bottom:calc(var(--pad)*-2);font-size:1.3em}
+#sheet.music li{flex:1}
+/* Cube: one big line to type into */
+#sheet .type{flex:1;min-height:0;display:flex;align-items:center;cursor:text}
+#sheet textarea{display:block;width:100%;padding:0;border:0;outline:0;background:none;color:inherit;font:400 40px/.82 Cube,monospace;letter-spacing:0;resize:none;overflow:hidden;border-radius:0;caret-color:var(--ink1);word-break:keep-all;line-break:strict;overflow-wrap:normal;font-variant-ligatures:none}
+#sheet textarea::placeholder{color:inherit;opacity:.45}
+#sheet.cube .inner{padding-bottom:var(--pad)}
+#sheet.cube p{display:flex;justify-content:space-between;gap:1em;margin:0}
+/* The map runs edge to edge */
+.map{margin:0 calc(var(--pad)*-1);flex:none}
+.map svg{display:block;font-weight:inherit;letter-spacing:inherit}
+.map circle{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--spring)}
+.map .on circle{transform:scale(1.4)}
+#sheet.mapped ul{display:grid;grid-template-columns:1fr 1fr}
+#sheet.mapped li:last-child:nth-child(odd){grid-column:1/-1}
+#sheet.coffee ul{grid-template-columns:1fr}
+#sheet.coffee li{border-right:0!important}
+#sheet.mapped li:nth-child(odd):not(:last-child){border-right:var(--rule) solid var(--ink)}
+#sheet .close{position:absolute;top:0;right:0;width:8em;height:5em;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;pointer-events:none}
+#sheet .tab{pointer-events:auto;cursor:pointer}
+.sheeted{overflow:hidden}
+#rules{position:absolute;inset:0;pointer-events:none}
+#rules i{position:absolute;top:0;bottom:0;width:var(--rule);background:var(--ink)}
+.marks{pointer-events:none}
+.marks i{position:absolute;left:0;top:0;width:calc(var(--pad)*.55);height:var(--rule);background:var(--ink)}
+.letter{position:absolute;left:0;top:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;outline:0;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.letter:active{cursor:grabbing}
+.letter svg{display:block;fill:var(--ink);overflow:visible}
+/* Keyboard focus: a line that follows the letter's own outline */
+.letter .halo{display:none;fill:none;stroke-linejoin:miter}
+.letter.kbd .halo{display:block}
+.letter.lit .face{fill:var(--ink1)}
+#words{position:absolute;inset:0;pointer-events:none}
+.copy{position:absolute;left:0;top:0;font:inherit;will-change:transform;text-wrap:pretty;pointer-events:auto;cursor:text;user-select:text;-webkit-user-select:text}
+/* While text is being selected in one column, the others sit still */
+.selecting .copy:not(.here),.dragging .copy{user-select:none;-webkit-user-select:none}
+@media (min-width:1400px){.copy p a,.copy>a{white-space:nowrap}.copy wbr{display:none}}
+:root{--ink1:#ff4a1c;--spring:cubic-bezier(.3,1.6,.5,1)}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0,.23 6%,.72 16%,1.1 26%,1.24 34%,1.2 42%,1.03 55%,.95 64%,.96 73%,1.01 86%,1)}}
+.word{color:inherit;cursor:pointer;-webkit-user-drag:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  text-decoration:underline;text-decoration-thickness:.085em;text-underline-offset:.16em;
+  transition:text-decoration-thickness .6s var(--spring),text-underline-offset .6s var(--spring)}
+.choosing .word.picked{text-decoration-thickness:.24em;text-underline-offset:.1em;text-decoration-skip-ink:none}
+@media (hover:hover){.word:hover{text-decoration-thickness:.24em;text-underline-offset:.1em;text-decoration-skip-ink:none}}
+.word:active{text-decoration-thickness:.1em;text-underline-offset:.34em;transition-duration:.09s;transition-timing-function:ease-out}
+.flick{display:inline-block;max-width:100%}
+.line{display:inline-block}
+.word:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.word{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+::selection{background:var(--ink);color:var(--ground)}
+@media (min-width:1760px){:root{--size:30px;--pad:26px;--rule:4px}}
+@media (max-width:1100px){:root{--size:19px;--pad:14px}}
+/* Phones: LUNA across the top, sentences below it, then the photo */
+@media (max-width:700px),(max-height:500px){
+  :root{--size:clamp(18px,5.4vw,27px);--pad:14px;--rule:3px}
+  #poster{height:auto;min-height:0}
+  #photo,#opener{top:auto;bottom:0;left:0;right:0;width:auto}
+  #photo img{width:auto;max-width:none}
+  #rules i{bottom:auto}
+  .marks i{width:5px}
+  .copy br{display:none}
+  .copy .line{white-space:nowrap}
+  .copy>a.word{white-space:nowrap}
+  .copy wbr{display:none}
+  .choosing .flick .word{text-decoration-thickness:.24em;text-underline-offset:.1em;text-decoration-skip-ink:none}
+  #sheet{border-width:0}
+  #sheet h2{font-size:clamp(30px,9.4vw,46px);padding-right:2.4em}
+  #sheet .inner{padding-bottom:0}
+  /* Lists stretch to fill the screen rather than leaving it bare */
+  #sheet ol,#sheet.mapped ul{flex:1;display:flex;flex-direction:column;border-bottom:0}
+  #sheet li{flex:1 0 auto}
+  #sheet .row .name{min-width:0}
+  .map{font-size:15px}
+  #sheet.mapped li:nth-child(odd){border-right:0!important}
+  #sheet.music li a{display:grid;grid-template-columns:1.1em 1fr;gap:0 .8em;align-content:center;padding-block:.35em}
+  #sheet.music .by{grid-column:2;text-align:left;margin:0}
+}
+@media (max-height:500px){:root{--size:19px}}
