@@ -1,53 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Luna Mustfa</title>
-<meta name="description" content="Hiya, I'm Luna Mustfa. I make things.">
-<link rel="canonical" href="https://lunamustfa.com/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Luna Mustfa",
-  "url": "https://lunamustfa.com",
-  "sameAs": [
-    "https://lunamustfa.substack.com/",
-    "https://x.com/lunamosstfa"
-  ],
-  "description": "Makes things",
-  "knowsAbout": [
-    "Politics",
-    "Political Communications",
-    "Policy Research",
-    "Data Analysis"
-  ]
-}
-</script>
-<script>document.documentElement.className = 'wait'; setTimeout(() => document.documentElement.classList.remove('wait'), 4000);</script>
-<link rel="preload" href="assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/luna-ink-wide.webp" as="image">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Luna Mustfa</title>
+  <meta name="description" content="Hiya, I'm Luna. I make things.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#4a1a18">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23642320'/><path d='M6 8h20v16H6z' fill='none' stroke='%231d1714' stroke-width='4'/><path d='M8 10h16v12H8z' fill='%23d9cdb8'/></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('room', 'arriving');</script>
 </head>
 <body>
-<main id="poster">
-  <figure id="photo"><img src="assets/luna-ink-wide.webp" alt="Luna at the decks, looking over her shoulder and smiling" width="1600" height="1067"></figure>
-  <canvas id="back" aria-hidden="true"></canvas>
-  <div id="letters"></div>
-  <canvas id="front" aria-hidden="true"></canvas>
-  <div id="rules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-
-  <div id="words">
-    <h1 class="copy above" data-col="0">Hiya, I'm <span class="sr">Luna</span></h1>
-    <p class="copy" data-col="0">I make things, can't decide if I should call myself <br><span class="flick"></span></p>
-    <p class="copy" data-col="1">There's lots of things I enjoy, maybe you like <br><span class="flick"></span> <br>too?</p>
-    <p class="copy above" data-col="2">Catch me <br><span class="flick"></span></p>
-    <p class="copy above" data-col="3">Check out <a href="https://lunamustfa.substack.com/">my blog</a>, find me <a href="https://x.com/lunamosstfa">on X</a>, or drop me an email&nbsp;at <a href="mailto:lunamustfa@gmail.com">lunamustfa<wbr>@gmail.com</a>. Or just <span id="wave" role="button" tabindex="0" aria-label="wave, makes the letters wave">wave</span>.</p>
+  <main id="stage">
+    <canvas id="walls" aria-hidden="true"></canvas>
+    <div id="scene">
+      <section id="intro" aria-label="Wall text">
+        <h1>Hiya, I'm Luna</h1>
+        <p>I make things, can't decide if I should call myself <span class="flick" data-flick="role">a designer</span></p>
+        <p>There's lots of things I enjoy, maybe you like <span class="flick" data-flick="interest">writing good code</span>, too?</p>
+        <p>Check out my <a href="https://lunamustfa.substack.com/">blog</a>, find me on <a href="https://x.com/lunamosstfa" rel="me">X</a>, or drop me an email at <a href="mailto:lunamustfa@gmail.com">lunamustfa@gmail.com</a></p>
+        <p>Catch me <span class="flick" data-flick="place">at The National Gallery</span></p>
+      </section>
+      <ol id="hang" aria-label="Things I enjoy">
+      <li class="work" id="cards" data-w="92.1" data-h="107.3" data-d="7">
+        <a class="pic" href="assets/pictures/cards-large.webp" draggable="false" style="--w:92.1;--h:107.3;--fx:14.306%;--fy:11.853%;--mx:5.00%;--my:4.29%;--in:3.5%;--side:#6b4f2a">
+          <span class="front"><span class="sight"><img class="painting" src="assets/pictures/cards.webp" width="656" height="820" alt="A boy with a ribbon in his hair leans on a card table, setting folded playing cards upright in a row." decoding="async" draggable="false"></span><img class="frame" src="assets/frames/cards.webp" data-large="assets/frames/cards-large.webp" alt="" draggable="false"></span>
+        </a>
+        <div class="plaque"><p>Maybe you like writing good code, too?</p><p>The House of Cards<br>Jean Siméon Chardin<br>probably 1737</p></div>
+      </li>
+      <li class="work" id="knitting" data-w="74" data-h="105.7" data-d="4">
+        <a class="pic" href="assets/pictures/knitting-large.webp" draggable="false" style="--w:74;--h:105.7;--fx:10.974%;--fy:7.805%;--mx:0.00%;--my:0.00%;--in:0.6%;--side:#17120f">
+          <span class="front"><span class="sight"><img class="painting" src="assets/pictures/knitting.webp" width="529" height="820" alt="A woman in black with a wide lace collar looks out sternly, working a small white piece with a loose thread." loading="lazy" decoding="async" draggable="false"></span><img class="frame" src="assets/frames/knitting.webp" data-large="assets/frames/knitting-large.webp" alt="" loading="lazy" draggable="false"></span>
+        </a>
+        <div class="plaque"><p>Maybe you like knitting, too?</p><p>Probably Sarah Cook Arnold Knitting<br>American 19th Century<br>c. 1830</p></div>
+      </li>
+      <li class="work" id="birds" data-w="22.4" data-h="17.4" data-d="2.5">
+        <a class="pic" href="assets/pictures/birds-large.webp" draggable="false" style="--w:22.4;--h:17.4;--fx:11.279%;--fy:13.988%;--mx:0.00%;--my:0.00%;--in:0.6%;--side:#14100d">
+          <span class="front"><span class="sight"><img class="painting" src="assets/pictures/birds.webp" width="560" height="414" alt="Dozens of bright birds crowd the branches of a tree and the bank of a pond." loading="lazy" decoding="async" draggable="false"></span><img class="frame" src="assets/frames/birds.webp" data-large="assets/frames/birds-large.webp" alt="" loading="lazy" draggable="false"></span>
+        </a>
+        <div class="plaque"><p>Maybe you like making music, too?</p><p>Concert of Birds<br>Circle of Jan van Kessel the Elder<br>1660/1670</p></div>
+      </li>
+      <li class="work" id="camera" data-w="114.9" data-h="120.7" data-d="7">
+        <a class="pic" href="assets/pictures/camera-large.webp" draggable="false" style="--w:114.9;--h:120.7;--fx:11.646%;--fy:13.441%;--mx:5.01%;--my:4.76%;--in:3.5%;--side:#6f4f26">
+          <span class="front"><span class="sight"><img class="painting" src="assets/pictures/camera.webp" width="818" height="820" alt="A young woman and two children lean through an oval stone window, holding a wooden box with a lens." loading="lazy" decoding="async" draggable="false"></span><img class="frame" src="assets/frames/camera.webp" data-large="assets/frames/camera-large.webp" alt="" loading="lazy" draggable="false"></span>
+        </a>
+        <div class="plaque"><p>Maybe you like photography, too?</p><p>The Camera Obscura<br>Charles Amédée Philippe Van Loo<br>1764</p></div>
+      </li>
+      <li class="work" id="writing" data-w="62.2" data-h="68.3" data-d="6">
+        <a class="pic" href="assets/pictures/writing-large.webp" draggable="false" style="--w:62.2;--h:68.3;--fx:18.033%;--fy:17.171%;--mx:0.00%;--my:0.00%;--in:0.6%;--side:#14110e">
+          <span class="front"><span class="sight"><img class="painting" src="assets/pictures/writing.webp" width="665" height="760" alt="A woman in a fur-trimmed yellow jacket looks up from her writing." loading="lazy" decoding="async" draggable="false"></span><img class="frame" src="assets/frames/writing.webp" data-large="assets/frames/writing-large.webp" alt="" loading="lazy" draggable="false"></span>
+        </a>
+        <div class="plaque"><p>Maybe you like writing, too?</p><p>A Lady Writing<br>Johannes Vermeer<br>c. 1665</p></div>
+      </li>
+      <li class="work" id="skater" data-w="177.2" data-h="274.3" data-d="7">
+        <a class="pic" href="assets/pictures/skater-large.webp" draggable="false" style="--w:177.2;--h:274.3;--fx:8.591%;--fy:5.458%;--mx:0.00%;--my:0.00%;--in:0.6%;--side:#7a5f33">
+          <span class="front"><span class="sight"><img class="painting" src="assets/pictures/skater.webp" width="658" height="1100" alt="A man in black, arms folded and hat on, glides across the ice on one skate." loading="lazy" decoding="async" draggable="false"></span><img class="frame" src="assets/frames/skater.webp" data-large="assets/frames/skater-large.webp" alt="" loading="lazy" draggable="false"></span>
+        </a>
+        <div class="plaque"><p>Maybe you like ice skating, too?</p><p>The Skater (Portrait of William Grant)<br>Gilbert Stuart<br>1782</p></div>
+      </li>
+      <li class="work" id="sailing" data-w="126.4" data-h="90.5" data-d="8">
+        <a class="pic" href="assets/pictures/sailing-large.webp" draggable="false" style="--w:126.4;--h:90.5;--fx:11.787%;--fy:16.144%;--mx:0.00%;--my:0.00%;--in:0.6%;--side:#5d4322">
+          <span class="front"><span class="sight"><img class="painting" src="assets/pictures/sailing.webp" width="820" height="516" alt="A man and three boys in a small sailboat, heeling over in a stiff wind." loading="lazy" decoding="async" draggable="false"></span><img class="frame" src="assets/frames/sailing.webp" data-large="assets/frames/sailing-large.webp" alt="" loading="lazy" draggable="false"></span>
+        </a>
+        <div class="plaque"><p>Maybe you like sailing, too?</p><p>Breezing Up (A Fair Wind)<br>Winslow Homer<br>1873-1876</p></div>
+      </li>
+      <li class="work" id="luna" data-w="126.4" data-h="86.4" data-d="3.5">
+        <a class="pic" href="assets/pictures/luna-large.webp" draggable="false" style="--w:126.4;--h:86.4;--fx:2.461%;--fy:3.669%;--mx:0.00%;--my:0.00%;--in:0.6%;--side:#4a2f22">
+          <span class="front"><span class="sight"><img class="painting" src="assets/pictures/luna.webp" width="900" height="600" alt="Luna at the DJ decks, smiling at the camera" loading="lazy" decoding="async" draggable="false"></span><img class="frame" src="assets/frames/luna.webp" data-large="assets/frames/luna-large.webp" alt="" loading="lazy" draggable="false"></span>
+        </a>
+        <div class="plaque"><p>Hiya, I'm Luna</p><p>Check out my <a href="https://lunamustfa.substack.com/">blog</a>, find me on <a href="https://x.com/lunamosstfa" rel="me">X</a>, or drop me an email at <a href="mailto:lunamustfa@gmail.com">lunamustfa@gmail.com</a></p><p><a href="https://lunamustfa.com/cube/">Cube</a>, a font I made</p></div>
+      </li>
+      </ol>
+      <div id="scrim" aria-hidden="true"></div>
+    </div>
+    <div id="skirting" aria-hidden="true"></div>
+    <div id="plan" aria-hidden="true"></div>
+  </main>
+  <div id="viewer" role="dialog" aria-modal="true" aria-labelledby="caption" hidden>
+    <div id="still"></div>
+    <div id="caption" class="plaque"></div>
+    <button type="button" id="close">Close</button>
   </div>
-  <button id="opener" aria-expanded="false" aria-label="Show the whole photo"><span class="tab" data-word="Close">Close</span></button>
-</main>
-<script src="assets/poster.js"></script>
+  <script src="assets/surfaces.js"></script>
+  <script src="assets/room.js"></script>
 </body>
 </html>
