@@ -1,18 +1,31 @@
 # lunamustfa.com
 
-Plain HTML, CSS and JS. Netlify publishes the repo root on every push to `main`.
+Source code for [lunamustfa.com](https://lunamustfa.com), a static website written in HTML, CSS and JavaScript without a build step. Netlify publishes the repository root on each push to `main`.
 
-## The poster
+## Home page
 
-The home page is a poster: four letters that slide, sentences that change with them, and ink that moves behind and in front.
+The home page is an interactive poster composed of four sliding letters. The position of each letter determines the accompanying text, and an animated ink layer is drawn behind and in front of the letters. The implementation is contained in `assets/poster.js`, which is configured through the following constants:
 
-- `assets/poster.js` does all of it. `COLS` at the top holds the choices for each letter and what clicking them does; `SHEETS` holds the popups (songs, museums, coffee shops, Cube). To add a place to a map or a song to the list, add a row.
-- `INK_SECONDS` and `INK_DEPTH` set how slowly and how softly the ink changes colour.
-- `WIDE` and `PHONE` are the ink shapes for each layout. Below 700px wide, or 500px tall, the page uses the phone layout.
-- Nothing runs while the page is still, and people who ask for reduced motion get none.
+| Constant | Purpose |
+|---|---|
+| `COLS` | Options for each letter and the action attached to each option |
+| `SHEETS` | Content of the pop-up panels: songs, museums, coffee shops and the Cube typeface |
+| `INK_SECONDS` | Duration of the ink colour transition |
+| `INK_DEPTH` | Proportion of the poster's height over which the transition is spread |
+| `WIDE`, `PHONE` | Ink shapes for the wide and phone layouts |
 
-Preview with `python3 -m http.server 8765`. Fonts are Familjen Grotesk and Big Shoulders (both OFL, licences in `assets/licences`) and Cube.
+The phone layout applies below a width of 700 pixels or a height of 500 pixels. Animation stops when the page is idle and is disabled for visitors who request reduced motion.
 
 ## Portfolio
 
-`lunamustfa.com/portfolio` shows the portfolio from its own site, password page included (`netlify/edge-functions/portfolio.js`). Nothing from it is kept in this repo, which is public.
+Requests to `/portfolio` are forwarded to a separately hosted site by `netlify/edge-functions/portfolio.js`. Access control is handled by that site, and no portfolio content is stored in this repository.
+
+## Local preview
+
+    python3 -m http.server 8765
+
+The site is then available at `http://localhost:8765`. The `/portfolio` route depends on a Netlify edge function and is not available through this server.
+
+## Typefaces
+
+The site uses Familjen Grotesk and Big Shoulders, both under the SIL Open Font License, and Cube. Licence texts for the first two are in `assets/licences`.
